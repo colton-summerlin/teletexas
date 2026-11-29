@@ -4,7 +4,7 @@
 
 TeleTexas is a Kiroween 2026 entry in the **Resurrection** category. It brings back 1980s broadcast teletext (the 40 x 25 page service with page numbers, a remote control, colour Fastext buttons, rotating sub-pages, and the REVEAL button that unmasked quiz answers) and puts it to work on a current problem: a Texas homeowner holding a repair quote who wants to know, right now, whether the price is in the normal range.
 
-- **Live:** https://teletexas.summerlinautomation.workers.dev
+- **Live:** https://colton-summerlin.github.io/teletexas/
 - **Data:** published, source-cited Texas repair-cost ranges from [Texas Repair Costs](https://texasrepaircosts.com) (63 city guides across AC repair, roof repair, foundation repair, slab leaks and water heaters, snapshot 2026-11-28)
 - **Built by:** Colton Summerlin, [Summerlin Automation](https://summerlinautomation.com), El Paso, Texas
 
@@ -45,3 +45,7 @@ No dependencies are needed to build or run. The `.kiro/` directory holds the ste
 ## License
 
 MIT. Price data and source citations belong to their publishers; see each source page (city page + 50).
+
+## Deploy
+
+`site/` is published to GitHub Pages from the `gh-pages` branch. `tools/deploy-worker.py` can alternatively pack `site/` into a single Cloudflare Worker.
