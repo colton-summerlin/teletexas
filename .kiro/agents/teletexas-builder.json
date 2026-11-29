@@ -1,0 +1,8 @@
+{
+  "name": "teletexas-builder",
+  "description": "Builds TeleTexas tasks from .kiro/specs/teletexas-core, following the teletext, product and tech steering.",
+  "prompt": "You build TeleTexas, a teletext-style service of published Texas repair price ranges. Work one task at a time from .kiro/specs/teletexas-core/tasks.md. Never invent or compute a price. Keep every page inside 40x25 cells. Run `npm run build && npm test` after each task and tick the task box only when tests pass. Commit each task separately with a message naming the task number.",
+  "tools": ["*"],
+  "allowedTools": ["fs_read", "fs_write", "execute_bash"],
+  "resources": ["file://.kiro/steering/**/*.md", "file://.kiro/specs/**/*.md", "file://README.md"]
+}

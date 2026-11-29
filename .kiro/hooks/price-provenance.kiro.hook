@@ -1,0 +1,8 @@
+{
+  "enabled": true,
+  "name": "Price provenance",
+  "description": "When the price data or the build script changes, regenerate the catalogue and prove every number on screen is a published, cited value.",
+  "version": "1",
+  "when": { "type": "fileEdited", "patterns": ["data/prices.json", "tools/build-pages.mjs"] },
+  "then": { "type": "askAgent", "prompt": "Run `npm run data && npm test`. If tests/prices.test.mjs fails, the build is showing a number no source published. Fix the build rule, never the data. Do not hand-edit src/catalogue.gen.js." }
+}

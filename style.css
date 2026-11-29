@@ -1,0 +1,42 @@
+:root{--k:#000;--r:#ff2a2a;--g:#1dff3a;--y:#fff23a;--b:#2a3bff;--m:#ff3af2;--c:#3affff;--w:#fff}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0b0a09;color:#fff;font-family:ui-monospace,"DejaVu Sans Mono","Menlo","Consolas",monospace}
+body{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 30%,#1b1712 0,#070605 70%)}
+.set{display:flex;gap:28px;align-items:center;flex-wrap:wrap;justify-content:center;padding:18px}
+.tube{position:relative;width:min(92vw,720px);aspect-ratio:4/3;background:#000;border-radius:28px/22px;padding:3.2% 3.6%;
+  box-shadow:0 0 0 14px #2a241d,0 0 0 16px #3b3228,0 30px 60px #000,inset 0 0 80px #000;overflow:hidden}
+.screen{position:relative;height:100%;display:flex;flex-direction:column;justify-content:space-between;outline:none;
+  line-height:1;letter-spacing:0;font-weight:700;filter:saturate(1.15) contrast(1.08);
+  text-shadow:0 0 2px currentColor,0 0 7px color-mix(in srgb,currentColor 45%,transparent)}
+.row{white-space:pre;height:4%;display:flex;transform:scaleX(var(--sx,1));transform-origin:left}
+.row span{display:inline-block;white-space:pre}
+.row.dh span{transform:scaleY(2);transform-origin:top;display:inline-block}
+.row.hidden{visibility:hidden}
+.fk{color:var(--k)}.fr{color:var(--r)}.fg{color:var(--g)}.fy{color:var(--y)}.fb{color:var(--b)}.fm{color:var(--m)}.fc{color:var(--c)}.fw{color:var(--w)}
+.bk{background:var(--k)}.br{background:var(--r)}.bg{background:var(--g)}.by{background:var(--y)}.bb{background:var(--b)}.bm{background:var(--m)}.bc{background:var(--c)}.bw{background:var(--w)}
+.conceal{color:transparent!important;text-shadow:none}
+.flash{animation:flash 1s steps(1) infinite}
+@keyframes flash{50%{opacity:0}}
+.link{cursor:pointer}.link:hover,.link:focus{outline:1px dotted currentColor;outline-offset:-1px}
+.glass{pointer-events:none;position:absolute;inset:0;border-radius:inherit;
+  background:repeating-linear-gradient(to bottom,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),
+  radial-gradient(ellipse at 50% 40%,transparent 55%,rgba(0,0,0,.55) 100%);
+  animation:hum 6s linear infinite}
+@keyframes hum{0%,100%{opacity:.95}50%{opacity:1}}
+.static .screen{animation:jitter .09s steps(2) infinite}
+@keyframes jitter{50%{transform:translateX(1px);filter:brightness(1.3)}}
+.held .screen{box-shadow:inset 0 0 0 2px rgba(255,242,58,.25)}
+.remote{width:168px;background:linear-gradient(#2c2c2c,#161616);border-radius:40px 40px 60px 60px;padding:22px 18px 26px;
+  box-shadow:0 20px 40px #000,inset 0 1px 0 #444;display:grid;gap:14px}
+.remote button{font:700 14px/1 ui-monospace,monospace;color:#ddd;background:#3a3a3a;border:0;border-radius:10px;height:34px;cursor:pointer;
+  box-shadow:0 3px 0 #111,inset 0 1px 0 #555}
+.remote button:active{transform:translateY(2px);box-shadow:0 1px 0 #111}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fast{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.fast button{height:22px;border-radius:6px}
+.kr{background:var(--r)!important}.kg{background:var(--g)!important}.ky{background:var(--y)!important}.kc{background:var(--c)!important}
+.fn{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.fn button{font-size:9px;height:26px}
+.brand{margin:4px 0 0;text-align:center;font:700 10px/1 ui-monospace,monospace;letter-spacing:.35em;color:#777}
+@media (max-width:760px){.remote{width:min(92vw,360px);border-radius:28px}.pad{grid-template-columns:repeat(6,1fr)}}
+@media (prefers-reduced-motion:reduce){.flash,.glass,.static .screen{animation:none}}

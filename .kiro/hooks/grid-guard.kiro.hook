@@ -1,0 +1,8 @@
+{
+  "enabled": true,
+  "name": "Grid guard",
+  "description": "After any page or grid edit, run the tests and fix any row that breaks the 40x25 teletext grid or hides text under a double-height row.",
+  "version": "1",
+  "when": { "type": "fileEdited", "patterns": ["src/pages.js", "src/grid.js", "src/i18n.js"] },
+  "then": { "type": "askAgent", "prompt": "Run `npm run build && npm test`. If any test fails, fix the page content (wrap text with wrap(), add a blank row under double-height rows) rather than weakening the test. Follow .kiro/steering/teletext.md." }
+}

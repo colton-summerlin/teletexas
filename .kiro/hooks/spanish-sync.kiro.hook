@@ -1,0 +1,8 @@
+{
+  "enabled": true,
+  "name": "Spanish sync",
+  "description": "When an English string is added or changed, add or update its Spanish entry so P888 never shows an untranslated line.",
+  "version": "1",
+  "when": { "type": "fileEdited", "patterns": ["src/pages.js"] },
+  "then": { "type": "askAgent", "prompt": "Compare the fixed English strings in src/pages.js with the table in src/i18n.js. Add any missing Spanish entries in plain, Texas-friendly Spanish. Keep dollar figures and page numbers identical. Rows must still fit 40 columns." }
+}
