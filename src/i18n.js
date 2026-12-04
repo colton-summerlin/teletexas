@@ -71,7 +71,7 @@ const STRINGS = {
   "ghost.l14":        { en: " homes, access and parts can cost more.", es: " Casas viejas y piezas cuestan mas." },
 
   // ---- subtitle / P888 page ---------------------------------------------
-  "sub.title":        { en: " SUBTITULOS  P888",                       es: " ENGLISH  P888" },
+  "sub.title":        { en: " SUBTITULOS  P888",                       es: " ESPANOL     P888" },
   "sub.l1en":         { en: " Press CYAN to toggle Spanish mode",      es: " Presione CYAN para activar" },
   "sub.l2en":         { en: " on every page.",                         es: " el modo en espanol." },
   "sub.l1es":         { en: " Presione CYAN para activar",             es: " Press CYAN to switch back" },
