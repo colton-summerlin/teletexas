@@ -98,17 +98,29 @@ test("P2 (property): every dollar string on any city page is a published value",
 
 // ── P3: dollar strings identical in EN and ES on any page ──────────────────
 test("P3 (property): dollar strings are identical in English and Spanish", () => {
-  fc.assert(
-    fc.property(arbPageSub, ([n, s]) => {
-      setLang("en");
-      const enRows = getPage(n, s)?.rows ?? [];
-      setLang("es");
-      const esRows = getPage(n, s)?.rows ?? [];
-      setLang("en");
+  // Compare the full set of dollar tokens across ALL sub-pages for a page.
+  // Sub-page counts may differ between languages (ES glosses can reflow items)
+  // but the union of tokens must be identical.
+  const arbPage = fc.integer({ min: 0, max: ALL_PAGE_SUBS.map(([n]) => n).filter((n, i, a) => a.indexOf(n) === i).length - 1 });
+  const uniquePages = [...new Set(ALL_PAGE_SUBS.map(([n]) => n))];
+  const arbPageIdx = fc.integer({ min: 0, max: uniquePages.length - 1 }).map((i) => uniquePages[i]);
 
-      const enD = dollarTokens(enRows).sort().join(",");
-      const esD = dollarTokens(esRows).sort().join(",");
-      return enD === esD;
+  fc.assert(
+    fc.property(arbPageIdx, (n) => {
+      setLang("en");
+      const enFirst = getPage(n, 1);
+      const enSubs = enFirst ? (enFirst.subs || 1) : 1;
+      const enTokens = [];
+      for (let s = 1; s <= enSubs; s++) enTokens.push(...dollarTokens(getPage(n, s)?.rows ?? []));
+
+      setLang("es");
+      const esFirst = getPage(n, 1);
+      const esSubs = esFirst ? (esFirst.subs || 1) : 1;
+      const esTokens = [];
+      for (let s = 1; s <= esSubs; s++) esTokens.push(...dollarTokens(getPage(n, s)?.rows ?? []));
+
+      setLang("en");
+      return enTokens.sort().join(",") === esTokens.sort().join(",");
     }),
     { numRuns: 300, seed: 42 }
   );

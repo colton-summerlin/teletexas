@@ -2,7 +2,7 @@
 // 100 is the index, each service owns a hundred, and 888 is the subtitle page.
 import cat from "./catalogue.gen.js";
 import { seg, spread, money, COLS } from "./grid.js";
-import { t, lang } from "./i18n.js";
+import { t, lang, glossItem } from "./i18n.js";
 
 const BAR = "\u2580"; // upper half block, used for mosaic rules
 const blank = () => [];
@@ -118,11 +118,13 @@ export function refsText(refs) {
 }
 
 // Split a city's rows into sub-pages by how many screen rows each item needs.
+// When in Spanish mode, each item that has a gloss takes one extra row.
 export function cityChunks(city, budget = 15) {
   const chunks = [[]];
   let used = 0;
   for (const r of city.rows) {
-    const need = wrap(r.item).length + 1;
+    const gloss = glossItem(r.item);
+    const need = wrap(r.item).length + 1 + (gloss ? 1 : 0);
     if (used + need > budget && chunks[chunks.length - 1].length) { chunks.push([]); used = 0; }
     chunks[chunks.length - 1].push(r);
     used += need;
@@ -143,6 +145,8 @@ function cityPage(job, city, sub) {
   ];
   for (const r of chunks[s - 1]) {
     for (const l of wrap(r.item)) rows.push([seg(" " + l, "c")]);
+    const gloss = glossItem(r.item);
+    if (gloss) rows.push([seg("  (" + gloss + ")", "g")]);
     rows.push([
       seg("   " + rangeText(r.range).padStart(17), "y"),
       seg(("   src " + refsText(r.range.refs)).padEnd(20).slice(0, 20), "g", "k", { conceal: true }),

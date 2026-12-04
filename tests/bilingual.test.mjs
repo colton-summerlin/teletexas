@@ -1,7 +1,9 @@
 // Bilingual rendering test: every page, in both English and Spanish.
 //
 // 1. No non-source-title row exceeds 40 columns (clipping guard).
-// 2. Every dollar string that appears on an EN page appears unchanged on the ES page.
+// 2. The full set of dollar strings across all sub-pages of a page is identical
+//    in English and Spanish. (Sub-page counts can differ when Spanish glosses
+//    cause items to reflow — but the total dollar tokens must still match.)
 //
 // "Source title" pages are those whose number ends in 51-99 within a job hundred
 // (e.g. 351, 356 ...). Their source strings are allowed to exceed 40 chars before
@@ -17,6 +19,17 @@ import { setLang } from "../src/i18n.js";
 function dollarStrings(rows) {
   const text = rows.map((r) => r.map((s) => s.t).join("")).join("\n");
   return text.match(/\$[\d,]+\+?/g) ?? [];
+}
+
+// Collect all dollar tokens across every sub-page of a given page number.
+function allDollarsForPage(n) {
+  const first = getPage(n, 1);
+  const subs = first ? (first.subs || 1) : 1;
+  const tokens = [];
+  for (let s = 1; s <= subs; s++) {
+    tokens.push(...dollarStrings(getPage(n, s).rows));
+  }
+  return tokens.sort();
 }
 
 // A source-title page has a page number whose offset within its job's hundred
@@ -35,7 +48,6 @@ test("every page renders without clipping in English", () => {
     assert.ok(first, `page ${n} exists`);
     for (let s = 1; s <= (first.subs || 1); s++) {
       const pageRows = getPage(n, s).rows;
-      // Raw rows (before fitPage) must not exceed COLS on content pages
       if (!isSourcePage(n)) {
         pageRows.forEach((row, i) => {
           const w = rowWidth(row);
@@ -45,7 +57,6 @@ test("every page renders without clipping in English", () => {
           );
         });
       }
-      // fitPage width checked in grid.test.mjs; nothing extra needed here.
     }
   }
 });
@@ -72,31 +83,22 @@ test("every page renders without clipping in Spanish", () => {
 });
 
 test("dollar strings are identical in English and Spanish on every page", () => {
+  // Compare the complete set of dollar tokens across all sub-pages.
+  // Sub-page counts may differ (Spanish glosses can reflow items) but
+  // the union of tokens across all subs must be identical.
   for (const n of pages) {
     setLang("en");
-    const enFirst = getPage(n, 1);
-    const enSubs = enFirst ? (enFirst.subs || 1) : 1;
+    const enDollars = allDollarsForPage(n);
 
     setLang("es");
-    const esFirst = getPage(n, 1);
-    const esSubs = esFirst ? (esFirst.subs || 1) : 1;
+    const esDollars = allDollarsForPage(n);
 
-    const maxSubs = Math.max(enSubs, esSubs);
-    for (let s = 1; s <= maxSubs; s++) {
-      setLang("en");
-      const enRows = getPage(n, Math.min(s, enSubs)).rows;
-      setLang("es");
-      const esRows = getPage(n, Math.min(s, esSubs)).rows;
-
-      const enDollars = dollarStrings(enRows).sort();
-      const esDollars = dollarStrings(esRows).sort();
-
-      assert.deepEqual(
-        enDollars,
-        esDollars,
-        `page ${n}/${s} dollar strings differ:\n  EN: ${enDollars}\n  ES: ${esDollars}`
-      );
-    }
+    setLang("en");
+    assert.deepEqual(
+      enDollars,
+      esDollars,
+      `page ${n} dollar strings differ:\n  EN: ${enDollars}\n  ES: ${esDollars}`
+    );
   }
   setLang("en"); // restore to English for any subsequent tests
 });

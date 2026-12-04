@@ -124,3 +124,59 @@ export function toggleLang() {
   setLang(lang === "en" ? "es" : "en");
   return lang;
 }
+
+// ---- Spanish glosses for common item names (task 10) ---------------------
+// Keys are exact item name strings from data/prices.json.
+// Values are plain-language Spanish glosses (≤38 chars).
+// Item names from the data stay in English; the gloss appears as a subtitle
+// line below the item name when lang === "es".
+const GLOSSES = {
+  // Diagnostic / service call
+  "Diagnostic / service call":        "Visita de diagnostico",
+  "Diagnostic or service call":       "Visita de diagnostico",
+  "Service call / diagnostic fee":    "Visita de diagnostico",
+  // Capacitor
+  "Capacitor":                        "Capacitor (parte electrica)",
+  "Capacitor replacement":            "Cambio de capacitor",
+  "Capacitor or contactor (one local flat range)": "Capacitor o contactor",
+  // Leak repair
+  "Leak repair":                      "Reparacion de fuga",
+  "Single leak repair":               "Reparacion de una fuga",
+  "Single-point leak repair":         "Reparacion de una fuga",
+  "Refrigerant leak repair":          "Reparacion de fuga de refrigerante",
+  "Refrigerant leak repair + recharge":     "Fuga de refrigerante + recarga",
+  "Refrigerant leak repair and recharge":   "Fuga de refrigerante + recarga",
+  "Refrigerant leak repair plus recharge":  "Fuga de refrigerante + recarga",
+  // Emergency tarp
+  "Emergency tarp":                   "Lona de emergencia",
+  "Emergency tarp / dry-in":          "Lona de emergencia",
+  "Emergency tarp / temporary dry-in":"Lona temporal de emergencia",
+  "Emergency tarp after a storm":     "Lona de emergencia post-tormenta",
+  "Emergency tarping":                "Lona de emergencia",
+  "Emergency tarping after a storm":  "Lona post-tormenta",
+  // Piers
+  "Per pier":                         "Por pilote",
+  "Per pier, all types":              "Por pilote (todos los tipos)",
+  "Helical piers":                    "Pilotes helicoidales",
+  "Helical pier (each)":              "Pilote helicoidal (c/u)",
+  "Steel push piers":                 "Pilotes de acero",
+  "Steel push pier (each)":           "Pilote de acero (c/u)",
+  "Pressed concrete pier (each)":     "Pilote de concreto (c/u)",
+  "Pressed concrete pier or piling (each)": "Pilote de concreto (c/u)",
+  "Drilled concrete pier (each)":     "Pilote perforado (c/u)",
+  "Drilled bell-bottom piers":        "Pilotes perforados acampanados",
+  "Piering or underpinning":          "Pilotaje o refuerzo",
+  "Piering / stabilizing":            "Pilotaje y estabilizacion",
+  "Pier and beam leveling":           "Nivelacion de vigas y pilotes",
+  "Pier-and-beam re-leveling":        "Nivelacion de vigas y pilotes",
+  "Pier-and-beam releveling":         "Nivelacion de vigas y pilotes",
+};
+
+/**
+ * Return the Spanish gloss for an item name, or null if none exists.
+ * Always returns null when lang is "en".
+ */
+export function glossItem(name) {
+  if (lang !== "es") return null;
+  return GLOSSES[name] ?? null;
+}
