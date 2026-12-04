@@ -158,20 +158,58 @@ function cityPage(job, city, sub) {
   return { rows, subs };
 }
 
+// Wrap a source title on word boundaries.
+// Line 1: " [n] <title words>" — prefix length varies with n.
+// Continuation lines: leading spaces matching the prefix length.
+// No line exceeds COLS. A single word longer than the available space is hard-broken.
+function wrapSrcTitle(n, src) {
+  const prefix = ` [${n}] `;
+  const cont   = " ".repeat(prefix.length);
+  const avail  = COLS - prefix.length;
+  const words  = src.split(/\s+/);
+  const lines  = [];
+  let cur = "";
+  for (const w of words) {
+    if (!cur) {
+      cur = w.length <= avail ? w : w.slice(0, avail);
+    } else if ((cur + " " + w).length <= avail) {
+      cur = cur + " " + w;
+    } else {
+      lines.push(cur);
+      cur = w.length <= avail ? w : w.slice(0, avail);
+    }
+  }
+  if (cur) lines.push(cur);
+  return lines.map((l, i) => i === 0 ? prefix + l : cont + l);
+}
+
 function sourcesPage(job, city, sub) {
-  // Concealed list of the source titles behind a city page (page number + 50).
-  const per = 9;
-  const subs = Math.max(1, Math.ceil(city.sources.length / per));
-  const s = Math.min(sub, subs);
-  const label = lang === "es" ? job.es : job.label;
-  // Build header: " SOURCES/FUENTES: LABEL CITY" clipped to 40 chars.
-  const hdr = `${t("sources.title")}${label} ${city.city.toUpperCase()}`.slice(0, COLS);
-  const rows = [blank(), line(hdr, "y", "b"), blank()];
-  city.sources.slice((s - 1) * per, s * per).forEach((src, i) => {
-    const n = (s - 1) * per + i + 1;
-    rows.push([seg(` [${n}] ${src}`.slice(0, 40), "w")]);
-    if (src.length > 34) rows.push([seg(`     ${src.slice(34, 69)}`, "w")]);
+  // Pack source titles into sub-pages by row budget, not by fixed count.
+  // Available content rows per sub-page (header + 2 blanks already take 3).
+  const BUDGET = 20;
+
+  // Build all wrapped title rows upfront with their global index.
+  const allRows = [];
+  city.sources.forEach((src, i) => {
+    for (const l of wrapSrcTitle(i + 1, src)) allRows.push(l);
   });
+
+  // Chunk allRows greedily into sub-pages of ≤ BUDGET rows each.
+  // We track source boundaries so we never split a title across sub-pages.
+  const chunks = [[]];
+  city.sources.forEach((src, i) => {
+    const titleLines = wrapSrcTitle(i + 1, src);
+    const last = chunks[chunks.length - 1];
+    if (last.length + titleLines.length > BUDGET && last.length > 0) chunks.push([]);
+    for (const l of titleLines) chunks[chunks.length - 1].push(l);
+  });
+
+  const subs = Math.max(1, chunks.length);
+  const s    = Math.min(sub, subs);
+  const label = lang === "es" ? job.es : job.label;
+  const hdr   = `${t("sources.title")}${label} ${city.city.toUpperCase()}`.slice(0, COLS);
+  const rows  = [blank(), line(hdr, "y", "b"), blank()];
+  for (const l of chunks[s - 1]) rows.push([seg(l, "w")]);
   return { rows, subs };
 }
 
