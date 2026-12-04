@@ -10,7 +10,7 @@ TeleTexas is a Kiroween 2026 entry in the **Resurrection** category. It brings b
 
 ## Why teletext
 
-Teletext was built for a narrow broadcast channel: tiny pages, instant navigation by number, readable on any set. That is still the right shape for someone standing in a hot attic or a storm-damaged yard with one bar of signal. The whole TeleTexas site is about 26 KB gzipped, needs no account, and works by typing three digits.
+Teletext was built for a narrow broadcast channel: tiny pages, instant navigation by number, readable on any set. That is still the right shape for someone standing in a hot attic or a storm-damaged yard with one bar of signal. The whole TeleTexas site stays under 40 KB gzipped, needs no account, and works by typing three digits.
 
 ## Using it
 
@@ -21,7 +21,7 @@ Teletext was built for a narrow broadcast channel: tiny pages, instant navigatio
 | 300 / 400 / 500 / 600 / 700 | AC repair / Roof repair / Foundation / Slab leak / Water heater. Each city has its own page (for example **306** is AC repair in El Paso). |
 | city + 50 | Source titles behind that city page (press REVEAL on a city page to see which sources back each line) |
 | 666 | Ghost Quotes: general red flags for repair quotes |
-| 888 | Subtitles: Spanish mode (in progress, see `.kiro/specs`) |
+| 888 | Subtitles: Spanish mode. The cyan key switches menus, headings and advice; it remembers the choice. |
 | 999 | Sources and credits |
 
 Keyboard: digits to type a page, arrows for next and previous, `R` reveal, `H` hold, `S` next sub-page, `I` index. Or use the on-screen remote.
@@ -35,12 +35,13 @@ Keyboard: digits to type a page, arrows for next and previous, `R` reveal, `H` h
 ## Run it
 
 ```bash
+npm install     # required: tests use the fast-check devDependency
 npm run build   # regenerate the catalogue from data/prices.json and write site/
-npm test        # 40x25 grid, double-height and price provenance tests
+npm test        # 40x25 grid, clipping, bilingual, provenance, and property tests
 npm run serve   # http://localhost:8899
 ```
 
-No dependencies are needed to build or run. The `.kiro/` directory holds the steering, spec, hooks and custom agent used to build it. See [KIRO.md](KIRO.md).
+Run `npm install` first. The tests use fast-check. The `.kiro/` directory holds the steering, spec, hooks and custom agent used to build it. See [KIRO.md](KIRO.md).
 
 ## License
 
