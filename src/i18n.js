@@ -33,9 +33,9 @@ const STRINGS = {
   "how.title":        { en: " HOW TO READ TELETEXAS",              es: " COMO USAR TELETEXAS" },
   "how.l1":           { en: " Type a page number on the remote or", es: " Escriba un numero de pagina en el" },
   "how.l2":           { en: " your keyboard. P100 is the index.",   es: " control o teclado. P100 es el indice." },
-  "how.l3":           { en: " Each city page lists repairs with the", es: " Cada pagina de ciudad muestra reparaciones" },
-  "how.l4":           { en: " lowest and highest price published by", es: " con el precio mas bajo y mas alto" },
-  "how.l5":           { en: " the cited sources for that city.",     es: " publicado para esa ciudad." },
+  "how.l3":           { en: " Each city page lists repairs with the", es: " Cada pagina de ciudad muestra" },
+  "how.l4":           { en: " lowest and highest price published by", es: " reparaciones con el precio mas bajo" },
+  "how.l5":           { en: " the cited sources for that city.",     es: " y mas alto de las fuentes citadas." },
   "how.l6":           { en: " These are typical ranges, not quotes.", es: " Son rangos tipicos, no presupuestos." },
   "how.l7":           { en: " A fair shop confirms an exact price",  es: " Un taller honesto confirma el precio" },
   "how.l8":           { en: " in writing before work starts.",       es: " por escrito antes de comenzar." },
@@ -45,7 +45,7 @@ const STRINGS = {
   "how.l12":          { en: " HOLD freezes rotating sub-pages.",     es: " HOLD detiene las sub-paginas." },
 
   // ---- city page ---------------------------------------------------------
-  "city.disclaimer":  { en: " Typical published range. Not a quote.", es: " Rango tipico publicado. No es un presupuesto." },
+  "city.disclaimer":  { en: " Typical published range. Not a quote.", es: " Rango publicado. No es un presupuesto." },
   "city.sources":     { en: " Sources: P",                            es: " Fuentes: P" },
   "city.guide":       { en: "  Guide: tap here",                      es: "  Guia: toque aqui" },
 
@@ -54,28 +54,28 @@ const STRINGS = {
 
   // ---- ghost quotes page -------------------------------------------------
   "ghost.title":      { en: " GHOST QUOTES",                           es: " ALERTAS DE PRESUPUESTO" },
-  "ghost.subtitle":   { en: " Signs a repair price may be haunted",    es: " Senales de que el precio puede ser dudoso" },
+  "ghost.subtitle":   { en: " Signs a repair price may be haunted",    es: " Senales de que el precio es dudoso" },
   "ghost.l1":         { en: " * A price far outside the range on",     es: " * Un precio muy fuera del rango en" },
   "ghost.l2":         { en: "   this service, with no reason given",   es: "   este servicio, sin razon explicada" },
   "ghost.l3":         { en: " * Pressure to sign today, at the door",  es: " * Presion para firmar hoy mismo" },
-  "ghost.l4":         { en: " * Full payment asked before any work",   es: " * Pago total antes de comenzar el trabajo" },
-  "ghost.l5":         { en: " * No written estimate, no address,",     es: " * Sin presupuesto escrito, sin direccion," },
+  "ghost.l4":         { en: " * Full payment asked before any work",   es: " * Pago total antes de iniciar la obra" },
+  "ghost.l5":         { en: " * No written estimate, no address,",     es: " * Sin presupuesto escrito ni direccion," },
   "ghost.l6":         { en: "   no business name on the paperwork",    es: "   ni nombre del negocio en el contrato" },
   "ghost.l7":         { en: " * Storm chasers who just arrived in",    es: " * Contratistas que llegaron tras la" },
   "ghost.l8":         { en: "   town after hail or a hurricane",       es: "   tormenta de granizo o huracan" },
   "ghost.l9":         { en: " Ask for the price in writing. Get a",    es: " Pida el precio por escrito. Busque un" },
-  "ghost.l10":        { en: " second quote on big jobs. HVAC techs",   es: " segundo presupuesto. Los tecnicos de HVAC" },
+  "ghost.l10":        { en: " second quote on big jobs. HVAC techs",   es: " segundo presupuesto. Tecnicos de HVAC" },
   "ghost.l11":        { en: " and electricians are licensed by the",   es: " y electricistas tienen licencia del" },
   "ghost.l12":        { en: " TDLR: check at tdlr.texas.gov.",         es: " TDLR: verifique en tdlr.texas.gov." },
-  "ghost.l13":        { en: " A high price is not always a scam. Old", es: " Un precio alto no siempre es fraude. Casas" },
-  "ghost.l14":        { en: " homes, access and parts can cost more.", es: " antiguas, acceso y piezas pueden costar mas." },
+  "ghost.l13":        { en: " A high price is not always a scam. Old", es: " Un precio alto no es siempre fraude." },
+  "ghost.l14":        { en: " homes, access and parts can cost more.", es: " Casas viejas y piezas cuestan mas." },
 
   // ---- subtitle / P888 page ---------------------------------------------
   "sub.title":        { en: " SUBTITULOS  P888",                       es: " ENGLISH  P888" },
-  "sub.l1en":         { en: " Press CYAN or type 888 to toggle",       es: " Presione CYAN o escriba 888 para" },
-  "sub.l2en":         { en: " Spanish mode on every page.",            es: " activar el modo en espanol." },
-  "sub.l1es":         { en: " Presione CYAN o escriba 888 para",       es: " Press CYAN or type 888 to switch" },
-  "sub.l2es":         { en: " activar el modo en espanol.",            es: " back to English." },
+  "sub.l1en":         { en: " Press CYAN to toggle Spanish mode",      es: " Presione CYAN para activar" },
+  "sub.l2en":         { en: " on every page.",                         es: " el modo en espanol." },
+  "sub.l1es":         { en: " Presione CYAN para activar",             es: " Press CYAN to switch back" },
+  "sub.l2es":         { en: " el modo en espanol.",                    es: " to English." },
   "sub.nowon":        { en: " Spanish is ON.  All pages are now",      es: " Espanol ACTIVO. Todas las paginas" },
   "sub.nowon2":       { en: " shown in Spanish.",                      es: " estan en espanol." },
   "sub.nowoff":       { en: " English is ON.",                         es: " Ingles ACTIVO." },
@@ -91,7 +91,7 @@ const STRINGS = {
   "credits.snapshot": { en: " Data snapshot: ",                         es: " Datos tomados: " },
   "credits.built1":   { en: " Built by Summerlin Automation,",          es: " Creado por Summerlin Automation," },
   "credits.built2":   { en: " El Paso, Texas.",                         es: " El Paso, Texas." },
-  "credits.disclaimer": { en: " Not a quote, not advice, no warranty.", es: " No es presupuesto, ni consejo, ni garantia." },
+  "credits.disclaimer": { en: " Not a quote, not advice, no warranty.", es: " No es presupuesto, consejo o garantia." },
 };
 
 // ---- runtime state -------------------------------------------------------
