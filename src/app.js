@@ -27,10 +27,10 @@ function headerRow(rolling) {
 
 function fastextRow() {
   const nextJob = JOBS.find((j) => j.base > state.page) || JOBS[0];
-  const jobLabel = lang === "es" ? nextJob.es : nextJob.label;
+  const ftLabel = (nextJob.ftLabel?.[lang] ?? nextJob.label.split(" ")[0]).slice(0, 9);
   return fitRow([
     seg(t("fastext.index"), "r", "k", { goto: 100 }),
-    seg(`${jobLabel.split(" ")[0].slice(0, 8).padEnd(9)}`, "g", "k", { goto: nextJob.base }),
+    seg(ftLabel.padEnd(9), "g", "k", { goto: nextJob.base }),
     seg(t("fastext.ghosts"), "y", "k", { goto: 666 }),
     seg(t("fastext.espanol"), "c", "k", { goto: 888 }),
     seg(state.subs > 1 ? `${state.sub}/${state.subs}` : "", "w"),
