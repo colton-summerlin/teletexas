@@ -6,11 +6,11 @@ import { readFileSync, writeFileSync } from "node:fs";
 const data = JSON.parse(readFileSync(new URL("../data/prices.json", import.meta.url)));
 
 export const JOBS = [
-  { key: "ac_repair",         base: 300, label: "AC REPAIR",    es: "REPARACION DE A/C",   ftLabel: { en: "AC REPAIR", es: "A/C" } },
-  { key: "roof_repair",       base: 400, label: "ROOF REPAIR",  es: "REPARACION DE TECHO", ftLabel: { en: "ROOFING",   es: "TECHO" } },
-  { key: "foundation_repair", base: 500, label: "FOUNDATION",   es: "CIMIENTOS",           ftLabel: { en: "FOUNDTN",   es: "CIMIENTOS" } },
-  { key: "slab_leak",         base: 600, label: "SLAB LEAK",    es: "FUGA BAJO LOSA",      ftLabel: { en: "SLAB LEAK", es: "FUGA LOSA" } },
-  { key: "water_heater",      base: 700, label: "WATER HEATER", es: "CALENTADOR DE AGUA",  ftLabel: { en: "WATER HTR", es: "CALENTADR" } },
+  { key: "ac_repair",         base: 300, label: "AC REPAIR",    es: "REPARACION DE A/C",   ftLabel: { en: "AC",       es: "A/C" } },
+  { key: "roof_repair",       base: 400, label: "ROOF REPAIR",  es: "REPARACION DE TECHO", ftLabel: { en: "ROOFING",  es: "TECHO" } },
+  { key: "foundation_repair", base: 500, label: "FOUNDATION",   es: "CIMIENTOS",           ftLabel: { en: "FOUNDTN",  es: "CIMIENTO" } },
+  { key: "slab_leak",         base: 600, label: "SLAB LEAK",    es: "FUGA BAJO LOSA",      ftLabel: { en: "SLAB",     es: "FUGA" } },
+  { key: "water_heater",      base: 700, label: "WATER HEATER", es: "CALENTADOR DE AGUA",  ftLabel: { en: "WATER",    es: "CALENT" } },
 ];
 
 export function rowRange(row) {

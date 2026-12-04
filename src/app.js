@@ -27,10 +27,11 @@ function headerRow(rolling) {
 
 function fastextRow() {
   const nextJob = JOBS.find((j) => j.base > state.page) || JOBS[0];
-  const ftLabel = (nextJob.ftLabel?.[lang] ?? nextJob.label.split(" ")[0]).slice(0, 9);
+  // ftLabel content must be ≤8 chars so the 9th cell is always a space (no colour-key collision).
+  const ftContent = (nextJob.ftLabel?.[lang] ?? nextJob.label.split(" ")[0]).slice(0, 8);
   return fitRow([
     seg(t("fastext.index"), "r", "k", { goto: 100 }),
-    seg(ftLabel.padEnd(9), "g", "k", { goto: nextJob.base }),
+    seg(ftContent.padEnd(9), "g", "k", { goto: nextJob.base }),
     seg(t("fastext.ghosts"), "y", "k", { goto: 666 }),
     seg(t("fastext.espanol"), "c", "k", { goto: 888 }),
     seg(state.subs > 1 ? `${state.sub}/${state.subs}` : "", "w"),
