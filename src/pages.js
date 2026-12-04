@@ -164,7 +164,9 @@ function sourcesPage(job, city, sub) {
   const subs = Math.max(1, Math.ceil(city.sources.length / per));
   const s = Math.min(sub, subs);
   const label = lang === "es" ? job.es : job.label;
-  const rows = [blank(), line(`${t("sources.title")}${label} ${city.city.toUpperCase()}`, "y", "b"), blank()];
+  // Build header: " SOURCES/FUENTES: LABEL CITY" clipped to 40 chars.
+  const hdr = `${t("sources.title")}${label} ${city.city.toUpperCase()}`.slice(0, COLS);
+  const rows = [blank(), line(hdr, "y", "b"), blank()];
   city.sources.slice((s - 1) * per, s * per).forEach((src, i) => {
     const n = (s - 1) * per + i + 1;
     rows.push([seg(` [${n}] ${src}`.slice(0, 40), "w")]);
