@@ -1,5 +1,6 @@
 import { fitPage, fitRow, seg, COLS } from "./grid.js";
 import { getPage, allPageNumbers, JOBS } from "./pages.js";
+import { t, lang, toggleLang, loadLang } from "./i18n.js";
 
 const screen = document.getElementById("screen");
 const PAGES = allPageNumbers();
@@ -26,11 +27,13 @@ function headerRow(rolling) {
 
 function fastextRow() {
   const nextJob = JOBS.find((j) => j.base > state.page) || JOBS[0];
+  // ftLabel content must be ≤8 chars so the 9th cell is always a space (no colour-key collision).
+  const ftContent = (nextJob.ftLabel?.[lang] ?? nextJob.label.split(" ")[0]).slice(0, 8);
   return fitRow([
-    seg("Index    ", "r", "k", { goto: 100 }),
-    seg(`${nextJob.label.split(" ")[0].slice(0, 8).padEnd(9)}`, "g", "k", { goto: nextJob.base }),
-    seg("Ghosts   ", "y", "k", { goto: 666 }),
-    seg("Espanol  ", "c", "k", { goto: 888 }),
+    seg(t("fastext.index"), "r", "k", { goto: 100 }),
+    seg(ftContent.padEnd(9), "g", "k", { goto: nextJob.base }),
+    seg(t("fastext.ghosts"), "y", "k", { goto: 666 }),
+    seg(t("fastext.espanol"), "c", "k", { goto: 888 }),
     seg(state.subs > 1 ? `${state.sub}/${state.subs}` : "", "w"),
   ]);
 }
@@ -66,8 +69,14 @@ function draw(rolling) {
   html += renderRow(fastextRow(), 24);
   screen.innerHTML = html;
   fit();
-  screen.setAttribute("aria-label", `Teletext page ${state.page}`);
+  screen.setAttribute("aria-label", `Teletext page ${state.page}${state.subs > 1 ? `, sub-page ${state.sub} of ${state.subs}` : ""}`);
   document.title = `P${state.page} TeleTexas`;
+  document.documentElement.lang = lang;
+  // Keep aria-pressed in sync for toggle buttons
+  const revBtn = document.querySelector('[data-cmd="reveal"]');
+  const holdBtn = document.querySelector('[data-cmd="hold"]');
+  if (revBtn) revBtn.setAttribute("aria-pressed", String(state.reveal));
+  if (holdBtn) holdBtn.setAttribute("aria-pressed", String(state.hold));
 }
 
 // Teletext cells are taller than they are wide. Size the font to fill 25 rows,
@@ -141,7 +150,7 @@ function act(cmd) {
   if (cmd === "red") return go(100);
   if (cmd === "green") { const j = JOBS.find((x) => x.base > state.page) || JOBS[0]; return go(j.base); }
   if (cmd === "yellow") return go(666);
-  if (cmd === "cyan") return go(888);
+  if (cmd === "cyan") { toggleLang(); go(888); }
 }
 
 screen.addEventListener("click", (e) => {
@@ -171,4 +180,5 @@ setInterval(() => { if (!state.searching) { const h = screen.querySelector('[dat
 
 const start = Number(location.hash.slice(1));
 if (PAGES.includes(start)) state.page = start;
+loadLang();
 draw();

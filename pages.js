@@ -2,6 +2,7 @@
 // 100 is the index, each service owns a hundred, and 888 is the subtitle page.
 import cat from "./catalogue.gen.js";
 import { seg, spread, money, COLS } from "./grid.js";
+import { t, lang, glossItem } from "./i18n.js";
 
 const BAR = "\u2580"; // upper half block, used for mosaic rules
 const blank = () => [];
@@ -26,47 +27,47 @@ function indexPage() {
   const rows = [
     blank(),
     ...MARK.map((m, i) => [seg(m, ["y", "y", "r"][i])]),
-    line(" TELETEXT, BACK FROM THE DEAD TO TELL", "c"),
-    line(" TEXANS WHAT A REPAIR SHOULD COST", "c"),
+    line(t("index.tagline1"), "c"),
+    line(t("index.tagline2"), "c"),
     rule("r"),
   ];
   const items = [
-    ["How to read this service", 200, "w"],
-    ...JOBS.map((j) => [j.label === "AC REPAIR" ? "AC repair" : j.label.toLowerCase().replace(/^./, (c) => c.toUpperCase()), j.base, "y"]),
-    ["GHOST QUOTES: red flags", 666, "r"],
-    ["Subtitulos en espanol", 888, "g"],
-    ["Sources and credits", 999, "w"],
+    [t("index.how"), 200, "w"],
+    ...JOBS.map((j) => [t(`job.${j.key}`), j.base, "y"]),
+    [t("index.ghosts"), 666, "r"],
+    [t("index.subtitles"), 888, "g"],
+    [t("index.credits"), 999, "w"],
   ];
   for (const [label, num, fg] of items) {
     rows.push([seg(" " + spread(label, String(num), 34) + "  ", fg, "k", { goto: num })]);
   }
   rows.push(blank());
-  rows.push(line(` Published Texas ranges, ${EXTRACTED_AT}.`, "m"));
-  rows.push(line(" Typical ranges, never a quote.", "m"));
+  rows.push(line(t("index.footer1") + EXTRACTED_AT + ".", "m"));
+  rows.push(line(t("index.footer2"), "m"));
   return { rows };
 }
 
 function howPage() {
   return { rows: [
     blank(),
-    line(" HOW TO READ TELETEXAS", "y", "b"),
+    line(t("how.title"), "y", "b"),
     blank(),
-    line(" Type a page number on the remote or", "w"),
-    line(" your keyboard. P100 is the index.", "w"),
+    line(t("how.l1"), "w"),
+    line(t("how.l2"), "w"),
     blank(),
-    line(" Each city page lists repairs with the", "w"),
-    line(" lowest and highest price published by", "w"),
-    line(" the cited sources for that city.", "w"),
+    line(t("how.l3"), "w"),
+    line(t("how.l4"), "w"),
+    line(t("how.l5"), "w"),
     blank(),
-    line(" These are typical ranges, not quotes.", "c"),
-    line(" A fair shop confirms an exact price", "c"),
-    line(" in writing before work starts.", "c"),
+    line(t("how.l6"), "c"),
+    line(t("how.l7"), "c"),
+    line(t("how.l8"), "c"),
     blank(),
-    line(" Press REVEAL to unmask the sources", "g"),
-    line(" hidden on each page, like the quiz", "g"),
-    line(" answers on 1980s teletext.", "g"),
+    line(t("how.l9"), "g"),
+    line(t("how.l10"), "g"),
+    line(t("how.l11"), "g"),
     blank(),
-    line(" HOLD freezes rotating sub-pages.", "w"),
+    line(t("how.l12"), "w"),
   ] };
 }
 
@@ -74,11 +75,12 @@ function jobIndex(job, sub) {
   const per = 15;
   const subs = Math.max(1, Math.ceil(job.cities.length / per));
   const s = Math.min(sub, subs);
+  const label = lang === "es" ? job.es : job.label;
   const rows = [
     blank(),
-    line(` ${job.label}`, "y", "b", { dh: true }),
+    line(` ${label}`, "y", "b", { dh: true }),
     blank(),
-    line(" Pick a city:", "c"),
+    line(lang === "es" ? " Elige una ciudad:" : " Pick a city:", "c"),
     blank(),
   ];
   for (const c of job.cities.slice((s - 1) * per, s * per)) {
@@ -116,11 +118,13 @@ export function refsText(refs) {
 }
 
 // Split a city's rows into sub-pages by how many screen rows each item needs.
+// When in Spanish mode, each item that has a gloss takes one extra row.
 export function cityChunks(city, budget = 15) {
   const chunks = [[]];
   let used = 0;
   for (const r of city.rows) {
-    const need = wrap(r.item).length + 1;
+    const gloss = glossItem(r.item);
+    const need = wrap(r.item).length + 1 + (gloss ? 1 : 0);
     if (used + need > budget && chunks[chunks.length - 1].length) { chunks.push([]); used = 0; }
     chunks[chunks.length - 1].push(r);
     used += need;
@@ -132,97 +136,148 @@ function cityPage(job, city, sub) {
   const chunks = cityChunks(city);
   const subs = chunks.length;
   const s = Math.min(sub, subs);
+  const label = lang === "es" ? job.es : job.label;
   const rows = [
     blank(),
-    line(` ${job.label}`, "y", "b"),
+    line(` ${label}`, "y", "b"),
     line(` ${city.city.toUpperCase()}`, "w", "b", { dh: true }),
     blank(),
   ];
   for (const r of chunks[s - 1]) {
     for (const l of wrap(r.item)) rows.push([seg(" " + l, "c")]);
+    const gloss = glossItem(r.item);
+    if (gloss) rows.push([seg("  (" + gloss + ")", "g")]);
     rows.push([
       seg("   " + rangeText(r.range).padStart(17), "y"),
       seg(("   src " + refsText(r.range.refs)).padEnd(20).slice(0, 20), "g", "k", { conceal: true }),
     ]);
   }
   rows.push(blank());
-  rows.push(line(" Typical published range. Not a quote.", "m"));
-  rows.push([seg(` Sources: P${city.page + 50}  Guide: tap here`, "g", "k", { href: city.url })]);
+  rows.push(line(t("city.disclaimer"), "m"));
+  rows.push([seg(t("city.sources") + `${city.page + 50}` + t("city.guide"), "g", "k", { href: city.url })]);
   return { rows, subs };
 }
 
+// Wrap a source title on word boundaries.
+// Line 1: " [n] <title words>" — prefix length varies with n.
+// Continuation lines: leading spaces matching the prefix length.
+// No line exceeds COLS. A single word longer than the available space is hard-broken.
+function wrapSrcTitle(n, src) {
+  const prefix = ` [${n}] `;
+  const cont   = " ".repeat(prefix.length);
+  const avail  = COLS - prefix.length;
+  const words  = src.split(/\s+/);
+  const lines  = [];
+  let cur = "";
+  for (const w of words) {
+    if (!cur) {
+      cur = w.length <= avail ? w : w.slice(0, avail);
+    } else if ((cur + " " + w).length <= avail) {
+      cur = cur + " " + w;
+    } else {
+      lines.push(cur);
+      cur = w.length <= avail ? w : w.slice(0, avail);
+    }
+  }
+  if (cur) lines.push(cur);
+  return lines.map((l, i) => i === 0 ? prefix + l : cont + l);
+}
+
 function sourcesPage(job, city, sub) {
-  // Concealed list of the source titles behind a city page (page number + 50).
-  const per = 9;
-  const subs = Math.max(1, Math.ceil(city.sources.length / per));
-  const s = Math.min(sub, subs);
-  const rows = [blank(), line(` SOURCES: ${job.label} ${city.city.toUpperCase()}`, "y", "b"), blank()];
-  city.sources.slice((s - 1) * per, s * per).forEach((t, i) => {
-    const n = (s - 1) * per + i + 1;
-    rows.push([seg(` [${n}] ${t}`.slice(0, 40), "w")]);
-    if (t.length > 34) rows.push([seg(`     ${t.slice(34, 69)}`, "w")]);
+  // Pack source titles into sub-pages by row budget, not by fixed count.
+  // Available content rows per sub-page (header + 2 blanks already take 3).
+  const BUDGET = 20;
+
+  // Build all wrapped title rows upfront with their global index.
+  const allRows = [];
+  city.sources.forEach((src, i) => {
+    for (const l of wrapSrcTitle(i + 1, src)) allRows.push(l);
   });
+
+  // Chunk allRows greedily into sub-pages of ≤ BUDGET rows each.
+  // We track source boundaries so we never split a title across sub-pages.
+  const chunks = [[]];
+  city.sources.forEach((src, i) => {
+    const titleLines = wrapSrcTitle(i + 1, src);
+    const last = chunks[chunks.length - 1];
+    if (last.length + titleLines.length > BUDGET && last.length > 0) chunks.push([]);
+    for (const l of titleLines) chunks[chunks.length - 1].push(l);
+  });
+
+  const subs = Math.max(1, chunks.length);
+  const s    = Math.min(sub, subs);
+  const label = lang === "es" ? job.es : job.label;
+  const hdr   = `${t("sources.title")}${label} ${city.city.toUpperCase()}`.slice(0, COLS);
+  const rows  = [blank(), line(hdr, "y", "b"), blank()];
+  for (const l of chunks[s - 1]) rows.push([seg(l, "w")]);
   return { rows, subs };
 }
 
 function ghostPage() {
   return { rows: [
     blank(),
-    line(" GHOST QUOTES", "r", "k", { dh: true, flash: true }),
+    line(t("ghost.title"), "r", "k", { dh: true, flash: true }),
     blank(),
-    line(" Signs a repair price may be haunted", "w"),
+    line(t("ghost.subtitle"), "w"),
     rule("r"),
-    line(" * A price far outside the range on", "y"),
-    line("   this service, with no reason given", "y"),
-    line(" * Pressure to sign today, at the door", "y"),
-    line(" * Full payment asked before any work", "y"),
-    line(" * No written estimate, no address,", "y"),
-    line("   no business name on the paperwork", "y"),
-    line(" * Storm chasers who just arrived in", "y"),
-    line("   town after hail or a hurricane", "y"),
+    line(t("ghost.l1"), "y"),
+    line(t("ghost.l2"), "y"),
+    line(t("ghost.l3"), "y"),
+    line(t("ghost.l4"), "y"),
+    line(t("ghost.l5"), "y"),
+    line(t("ghost.l6"), "y"),
+    line(t("ghost.l7"), "y"),
+    line(t("ghost.l8"), "y"),
     blank(),
-    line(" Ask for the price in writing. Get a", "c"),
-    line(" second quote on big jobs. HVAC techs", "c"),
-    line(" and electricians are licensed by the", "c"),
-    line(" TDLR: check at tdlr.texas.gov.", "c"),
+    line(t("ghost.l9"), "c"),
+    line(t("ghost.l10"), "c"),
+    line(t("ghost.l11"), "c"),
+    line(t("ghost.l12"), "c"),
     blank(),
-    line(" A high price is not always a scam. Old", "m"),
-    line(" homes, access and parts can cost more.", "m"),
+    line(t("ghost.l13"), "m"),
+    line(t("ghost.l14"), "m"),
   ] };
 }
 
 function subtitlePage() {
+  const on = lang === "es";
   return { rows: [
     blank(),
-    line(" SUBTITULOS  P888", "g", "k", { dh: true }),
+    line(t("sub.title"), "g", "k", { dh: true }),
     blank(),
-    line(" Spanish pages are being built from the", "w"),
-    line(" spec in .kiro/specs (task 7).", "w"),
+    // Always show both languages so the user understands regardless of current mode
+    line(t("sub.l1en"), "w"),
+    line(t("sub.l2en"), "w"),
     blank(),
-    line(" Las paginas en espanol estan en", "c"),
-    line(" construccion.", "c"),
+    line(t("sub.l1es"), "c"),
+    line(t("sub.l2es"), "c"),
+    blank(),
+    line(on ? t("sub.nowon")  : t("sub.nowoff"), on ? "g" : "y"),
+    on ? line(t("sub.nowon2"), "g") : blank(),
+    blank(),
+    line(" CYAN  =>  toggle / alternar", "m"),
   ] };
 }
 
 function creditsPage() {
   return { rows: [
     blank(),
-    line(" SOURCES AND CREDITS", "y", "b"),
+    line(t("credits.title"), "y", "b"),
     blank(),
-    line(" Price ranges: Texas Repair Costs", "w"),
-    line(" (texasrepaircosts.com), compiled from", "w"),
-    line(" cited cost guides, contractor price", "w"),
-    line(" lists and public data. Each city page", "w"),
-    line(" lists its own sources: add 50 to the", "w"),
-    line(" page number, then press REVEAL.", "w"),
+    line(t("credits.l1"), "w"),
+    line(t("credits.l2"), "w"),
+    line(t("credits.l3"), "w"),
+    line(t("credits.l4"), "w"),
+    line(t("credits.l5"), "w"),
+    line(t("credits.l6"), "w"),
     blank(),
-    line(` Data snapshot: ${EXTRACTED_AT}`, "c"),
+    line(t("credits.snapshot") + EXTRACTED_AT, "c"),
     blank(),
-    line(" Built by Summerlin Automation,", "g"),
-    line(" El Paso, Texas.", "g"),
+    line(t("credits.built1"), "g"),
+    line(t("credits.built2"), "g"),
     line(" summerlinautomation.com", "g", "k", { href: "https://summerlinautomation.com" }),
     blank(),
-    line(" Not a quote, not advice, no warranty.", "m"),
+    line(t("credits.disclaimer"), "m"),
   ] };
 }
 
