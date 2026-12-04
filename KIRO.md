@@ -1,31 +1,37 @@
 # How Kiro was used
 
-> Draft write-up. Every section marked **TO FILL** must describe only what actually happened in Kiro, with commit hashes. Do not submit with a TO FILL left in.
+This write-up only describes what is actually in the repository. Kiro CLI was never signed in, so no Kiro CLI, IDE, Web, or Crew session ran against this project, and there are no Kiro task commits.
 
-## Spec-driven development
-`.kiro/specs/teletexas-core/` holds requirements in EARS form (R1 to R6), a design, and a task list. Tasks 1 to 6 (grid, data build, pages, renderer, unit tests, bundle) were written from that spec before Kiro access was set up, and the task file says so. Tasks 7 to 11 (Spanish subtitles, property-based tests, offline service worker, Spanish glosses, accessibility) are built by Kiro from the same spec.
+## What is in `.kiro`
 
-**TO FILL:** which Kiro surface ran each task (Kiro CLI `kiro-cli chat --agent teletexas-builder`, IDE, Web or Crew), how the spec changed when Kiro questioned it, and the commit for each task.
+The public repo has `/.kiro` at the root, tracked in git (not gitignored):
 
-## Steering
-- `product.md` (always on): the honesty rules. No invented prices, "not a quote" on every price page, no fake traction.
-- `teletext.md` (file match on `src/**/*.js`): the costume rules. 40 x 25 cells, eight colours, double height covers the next row, REVEAL conceals source numbers, sub-pages rotate every 9 s.
-- `tech.md` (always on): no framework, under 40 KB gzipped, generated catalogue never hand-edited.
+- Specs: `.kiro/specs/teletexas-core/requirements.md` (EARS requirements R1 to R6), `design.md`, and `tasks.md`.
+- Steering: `.kiro/steering/product.md` (no invented prices, "not a quote" on every price page, no fake traction), `teletext.md` (40 x 25 cells, eight colours, double-height rows, REVEAL, rotating sub-pages), and `tech.md` (no framework, under 40 KB gzipped, generated catalogue never hand-edited).
+- Hooks: `.kiro/hooks/grid-guard.kiro.hook`, `price-provenance.kiro.hook`, and `spanish-sync.kiro.hook`. These are hook definitions. They did not fire, because no Kiro session was logged in.
+- Custom agent: `.kiro/agents/teletexas-builder.json`, set up to work one spec task at a time. It was not run.
 
-**TO FILL:** an example where steering changed Kiro's output (for example, refusing to "round" a price or wrapping a long item name instead of clipping it).
+## What was built, and by whom
 
-## Hooks
-- `grid-guard`: after page or grid edits, run build and tests, fix content instead of weakening tests.
-- `price-provenance`: when data or the build script changes, regenerate and prove every number is published.
-- `spanish-sync`: when English strings change, keep the Spanish table complete.
+Commits on `master`:
 
-**TO FILL:** what each hook caught during the build.
+- `64f4e83` TeleTexas: teletext grid, Texas Repair Costs pages, remote, tests, Kiro steering/spec/hooks
+- `7c37e0e` README: live URL on GitHub Pages; deploy notes
 
-## Custom agent
-`.kiro/agents/teletexas-builder.json` loads the steering and spec as resources and works one task at a time, committing per task.
+Tasks 1 to 6 in `tasks.md` are checked off. The task file says those tasks were written by hand from the spec before Kiro access was set up. Tasks 7 to 11 are still open:
 
-## Property-based testing
-**TO FILL** after task 8: what fast-check found that the unit tests did not.
+- 7. Spanish subtitles (P888)
+- 8. Property-based tests
+- 9. Offline service worker
+- 10. Spanish glosses
+- 11. Accessibility pass
 
-## MCP / Powers
-**TO FILL** only if used.
+Page 888 currently says the Spanish pages are still being built from task 7. It does not switch the service to Spanish.
+
+## Checks that do run
+
+`npm test` passes 5 tests, including: every page is exactly 40 x 25 cells, the row under a double-height row is blank, and every low and high shown is a number a cited source published. Those tests are in the repo. They were not triggered by a Kiro hook during a Kiro session.
+
+## Not used
+
+MCP and Powers were not used.
