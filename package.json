@@ -9,5 +9,8 @@
     "build": "node tools/build-pages.mjs && node tools/bundle.mjs",
     "test": "node --test tests/*.test.mjs",
     "serve": "python3 -m http.server -d site 8899"
+  },
+  "devDependencies": {
+    "fast-check": "^4.11.0"
   }
 }
