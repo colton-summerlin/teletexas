@@ -2,7 +2,42 @@
   "name": "teletexas-builder",
   "description": "Builds TeleTexas tasks from .kiro/specs/teletexas-core, following the teletext, product and tech steering.",
   "prompt": "You build TeleTexas, a teletext-style service of published Texas repair price ranges. Work one task at a time from .kiro/specs/teletexas-core/tasks.md. Never invent or compute a price. Keep every page inside 40x25 cells. Run `npm run build && npm test` after each task and tick the task box only when tests pass. Commit each task separately with a message naming the task number.",
-  "tools": ["*"],
-  "allowedTools": ["fs_read", "fs_write", "execute_bash"],
-  "resources": ["file://.kiro/steering/**/*.md", "file://.kiro/specs/**/*.md", "file://README.md"]
+  "tools": [
+    "*"
+  ],
+  "allowedTools": [
+    "fs_read",
+    "fs_write",
+    "execute_bash"
+  ],
+  "resources": [
+    "file://.kiro/steering/**/*.md",
+    "file://.kiro/specs/**/*.md",
+    "file://README.md"
+  ],
+  "permissions": {
+    "rules": [
+      {
+        "capability": "fs_read",
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_write",
+        "effect": "allow"
+      },
+      {
+        "capability": "shell",
+        "effect": "allow"
+      },
+      {
+        "capability": "skill",
+        "effect": "allow"
+      }
+    ]
+  },
+  "kiroUpgrade": {
+    "revision": 3,
+    "fingerprint": "sha256:6369cf9bb920d977e4dbda08e32cab99b4003392736fff0d35107aeb843f58c2",
+    "source": "sha256:d706a2a0a2fb37641b8e9352a0570ceefdd41973708c973bb18bec2de8867ff7"
+  }
 }
