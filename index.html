@@ -10,30 +10,32 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip-link" href="#screen">Skip to teletext screen</a>
 <main class="set">
   <div class="tube">
-    <div id="screen" class="screen" tabindex="0" role="document" aria-live="polite"></div>
+    <div id="screen" class="screen" tabindex="0" role="region" aria-live="polite" aria-label="Teletext page 100" aria-describedby="screen-hint"></div>
     <div class="glass" aria-hidden="true"></div>
   </div>
   <nav class="remote" aria-label="Remote control">
     <div class="pad">
-      <button data-cmd="1">1</button><button data-cmd="2">2</button><button data-cmd="3">3</button>
-      <button data-cmd="4">4</button><button data-cmd="5">5</button><button data-cmd="6">6</button>
-      <button data-cmd="7">7</button><button data-cmd="8">8</button><button data-cmd="9">9</button>
-      <button data-cmd="down" aria-label="Previous page">&#9660;</button><button data-cmd="0">0</button><button data-cmd="up" aria-label="Next page">&#9650;</button>
+      <button data-cmd="1" aria-label="Digit 1">1</button><button data-cmd="2" aria-label="Digit 2">2</button><button data-cmd="3" aria-label="Digit 3">3</button>
+      <button data-cmd="4" aria-label="Digit 4">4</button><button data-cmd="5" aria-label="Digit 5">5</button><button data-cmd="6" aria-label="Digit 6">6</button>
+      <button data-cmd="7" aria-label="Digit 7">7</button><button data-cmd="8" aria-label="Digit 8">8</button><button data-cmd="9" aria-label="Digit 9">9</button>
+      <button data-cmd="down" aria-label="Previous page">&#9660;</button><button data-cmd="0" aria-label="Digit 0">0</button><button data-cmd="up" aria-label="Next page">&#9650;</button>
     </div>
     <div class="fast">
-      <button class="kr" data-cmd="red" aria-label="Red: index"></button>
-      <button class="kg" data-cmd="green" aria-label="Green: next service"></button>
-      <button class="ky" data-cmd="yellow" aria-label="Yellow: ghost quotes"></button>
-      <button class="kc" data-cmd="cyan" aria-label="Cyan: Spanish"></button>
+      <button class="kr" data-cmd="red" aria-label="Red: index"><span aria-hidden="true"></span></button>
+      <button class="kg" data-cmd="green" aria-label="Green: next service"><span aria-hidden="true"></span></button>
+      <button class="ky" data-cmd="yellow" aria-label="Yellow: ghost quotes"><span aria-hidden="true"></span></button>
+      <button class="kc" data-cmd="cyan" aria-label="Cyan: Spanish toggle"><span aria-hidden="true"></span></button>
     </div>
     <div class="fn">
-      <button data-cmd="reveal">REVEAL</button><button data-cmd="hold">HOLD</button><button data-cmd="sub">SUB</button>
+      <button data-cmd="reveal" aria-pressed="false">REVEAL</button><button data-cmd="hold" aria-pressed="false">HOLD</button><button data-cmd="sub" aria-label="Next sub-page">SUB</button>
     </div>
     <p class="brand">SUMMERLIN</p>
   </nav>
 </main>
+<p id="screen-hint" class="sr-only">Use digit buttons or keyboard to type a 3-digit page number. Arrow keys navigate pages. R reveals concealed sources, H holds sub-pages, S advances sub-pages.</p>
 <script type="module" src="app.js"></script>
 <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js");</script>
 </body>

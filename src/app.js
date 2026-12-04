@@ -68,8 +68,14 @@ function draw(rolling) {
   html += renderRow(fastextRow(), 24);
   screen.innerHTML = html;
   fit();
-  screen.setAttribute("aria-label", `Teletext page ${state.page}`);
+  screen.setAttribute("aria-label", `Teletext page ${state.page}${state.subs > 1 ? `, sub-page ${state.sub} of ${state.subs}` : ""}`);
   document.title = `P${state.page} TeleTexas`;
+  document.documentElement.lang = lang;
+  // Keep aria-pressed in sync for toggle buttons
+  const revBtn = document.querySelector('[data-cmd="reveal"]');
+  const holdBtn = document.querySelector('[data-cmd="hold"]');
+  if (revBtn) revBtn.setAttribute("aria-pressed", String(state.reveal));
+  if (holdBtn) holdBtn.setAttribute("aria-pressed", String(state.hold));
 }
 
 // Teletext cells are taller than they are wide. Size the font to fill 25 rows,

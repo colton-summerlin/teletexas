@@ -12,4 +12,4 @@ Tasks 1 to 6 were written by hand from this spec before Kiro access was set up (
 - [x] 8. Property-based tests with fast-check for grid width, price provenance and identical dollar strings across languages — R2.2, R3.1, R4.3
 - [x] 9. Service worker for offline use after first load; keep site under 40 KB gzipped — R5
 - [x] 10. Plain-language Spanish glosses for the most common item names (diagnostic call, capacitor, leak repair, tarp, piers) — R4.2
-- [ ] 11. Accessibility pass: screen-reader text for each page, focus order, reduced motion — tech steering
+- [x] 11. Accessibility pass: screen-reader text for each page, focus order, reduced motion — tech steering
